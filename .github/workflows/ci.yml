@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+      - run: cargo test --locked --workspace --all-features
+      - run: cargo test --locked --doc
+      - run: cargo doc --locked --no-deps
+      - run: cargo build --locked --release --bins
+
+  supply-chain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable
+      - uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2
+      - run: cargo install cargo-deny --version 0.20.2 --locked
+      - run: cargo install cargo-audit --version 0.22.2 --locked
+      - run: cargo deny check
+      - run: cargo audit
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - run: docker build -t rust-primer .
+      - run: |
+          for bin in lesson_01_toolchain lesson_02_bindings_types lesson_03_functions_control_flow lesson_04_ownership_moves lesson_05_borrowing_slices lesson_06_structs_enums_match lesson_07_collections_iterators lesson_08_option_result lesson_09_modules_tests_docs lesson_10_generics_traits lesson_11_lifetimes lesson_12_closures_iterators lesson_13_smart_pointers lesson_14_threads_channels lesson_15_arc_mutex lesson_16_async_tokio lesson_17_serde_json lesson_18_mini_cli; do
+            docker run --rm rust-primer "$bin"
+          done
+          docker run --rm rust-primer lesson_18_mini_cli --help | grep -q 'Summarize Rust Primer sample tasks'
