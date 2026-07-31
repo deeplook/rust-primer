@@ -144,11 +144,7 @@ docker run --rm rust-primer lesson_18_mini_cli sample
 
 ## Further reading
 
-- [The Rust Programming Language](https://doc.rust-lang.org/book/)
-- [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
-- [The Cargo Book](https://doc.rust-lang.org/cargo/)
-- [Clippy](https://doc.rust-lang.org/clippy/)
-- [rustfmt](https://github.com/rust-lang/rustfmt)
-- [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/)
-- [Tokio tutorial](https://tokio.rs/tokio/tutorial)
-- [RustSec](https://rustsec.org/)
+- **Canonical book:** [The Rust Programming Language](https://doc.rust-lang.org/book/)
+- **Guided practice:** [Rust By Example](https://doc.rust-lang.org/rust-by-example/)
+- **Build tooling:** [The Cargo Book](https://doc.rust-lang.org/cargo/)
+- **Async programming:** [Tokio tutorial](https://tokio.rs/tokio/tutorial)
